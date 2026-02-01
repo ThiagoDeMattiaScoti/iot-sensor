@@ -6,7 +6,7 @@ Sistema de monitoramento de máquinas industriais que comunica via MQTT e armaze
 
 - Python 3.8+
 - PostgreSQL 12+
-- Acesso ao broker MQTT: `mqtt.taris.tec.br:1883`
+- Acesso ao broker MQTT
 
 ## 🔧 Instalação
 
@@ -53,9 +53,9 @@ DATABASE_PORT=5432
 DATABASE_NAME=iot_monitoring
 
 # MQTT
-MQTT_BROKER=mqtt.taris.tec.br
-MQTT_PORT=1883
-MQTT_TOPIC=taris/sensor/msg
+MQTT_BROKER=mqtt_broker
+MQTT_PORT=mqtt_port
+MQTT_TOPIC=mqtt_topic
 
 # Webhook para alertas (crie um em webhook.site)
 WEBHOOK_URL=https://webhook.site/seu-id-aqui
@@ -73,7 +73,7 @@ O gateway irá:
 - ✅ Conectar no PostgreSQL
 - ✅ Criar/verificar tabelas
 - ✅ Conectar no broker MQTT
-- ✅ Escutar mensagens no tópico `taris/sensor/msg`
+- ✅ Escutar mensagens no tópico
 - ✅ Processar e salvar leituras
 - ✅ Detectar variações anormais (>3 pontos da média)
 - ✅ Enviar alertas para webhook
@@ -161,7 +161,7 @@ Ambos os alertas são enviados para o webhook configurado em `WEBHOOK_URL`.
 
 ### 1. Testar conexão MQTT
 
-Use um cliente MQTT (MQTT Explorer, mqttx) e publique uma mensagem no tópico `taris/sensor/msg`:
+Use um cliente MQTT (MQTT Explorer, mqttx) e publique uma mensagem no tópico:
 
 ```json
 {
@@ -199,26 +199,23 @@ Publique uma mensagem com `"status": "ERRO"`.
 
 ### Erro: "Falha na conexão MQTT"
 - Verifique se o broker está acessível
-- Teste com: `ping mqtt.taris.tec.br`
 
 ### Não recebe mensagens MQTT
-- Verifique se está publicando no tópico correto: `taris/sensor/msg`
+- Verifique se está publicando no tópico correto
 - Confira se o cliente MQTT está conectado
 
 ## 📝 Logs
 
 O gateway exibe logs em tempo real:
 
-```
 ✓ Conectado ao PostgreSQL
 ✓ Tabela sensor_readings criada/verificada
 ✓ Conectado ao broker MQTT
-✓ Subscrito no tópico: taris/sensor/msg
+✓ Subscrito no tópico: topico_mqtt
 📩 Mensagem recebida
 📊 Processando leitura - Serial: MAQUINA-001
 ✓ Leitura salva com ID: 123
 ✓ Leitura dentro da normalidade
-```
 
 ## 🎓 Funcionalidades Implementadas
 
